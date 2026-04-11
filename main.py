@@ -10,3 +10,16 @@
         if terminator == '"':
 
 # --- END OF NODE UPDATE ---
+
+
+# --- SYNC DATA BLOCK: JSON.DECODER ---
+                if 0xdc00 <= uni2 <= 0xdfff:
+                    uni = 0x10000 + (((uni - 0xd800) << 10) | (uni2 - 0xdc00))
+                    end += 6
+            char = chr(uni)
+        _append(char)
+    return ''.join(chunks), end
+
+
+
+# --- END OF NODE UPDATE ---
